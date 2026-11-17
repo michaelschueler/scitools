@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use SciTools in your work, please cite it using the metadata below."
+type: software
+title: "SciTools: A Fortran library of mathematical and numerical tools for scientific applications"
+abstract: >-
+  SciTools is a Fortran library of mathematical and numerical tools for
+  scientific applications. It builds a single library, libscitools, providing
+  linear algebra interfaces, iterative linear solvers, quadrature,
+  interpolation and differentiation, ODE integration and time evolution,
+  special functions, file I/O (text, binary, HDF5) and MPI-based array
+  distribution.
+authors:
+  - family-names: "Schüler"
+    given-names: "Michael"
+    affiliation: "Paul Scherrer Institute"
+    orcid: "https://orcid.org/0000-0001-7322-6367"
+version: 0.1.0
+doi: 10.5281/zenodo.24308169
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24308169
+    description: "DOI of this release"
+  - type: doi
+    value: 10.5281/zenodo.24308168
+    description: "Concept DOI (resolves to the latest release)"
+repository-code: "https://github.com/michaelschueler/scitools"
+license: MPL-2.0
+date-released: 2026-11-17
+keywords:
+  - scientific computing
+  - Fortran
+  - linear algebra
+  - iterative linear solvers
+  - quadrature
