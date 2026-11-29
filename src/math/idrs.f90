@@ -205,6 +205,7 @@ function didrs( b, s, &
     ! we remove this feature
     !if (out_relres)     relres = normr/normb
     if (out_relres)     relres = normr
+    didrs = x
     return
   end if
 
@@ -710,6 +711,7 @@ function zidrs( b, s, &
     ! we remove this feature
     !if (out_relres)     relres = normr/normb
     if (out_relres)     relres = normr
+    zidrs = x
     return
   end if
 
