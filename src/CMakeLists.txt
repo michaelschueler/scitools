@@ -15,6 +15,7 @@ set(OBJECT_FILES
 	math/fornberg.f90
 	math/filon.F90
 	math/gausslegendre.F90
+	math/gauss_legendre_rule.F90
 	math/gauss_lobatto.F90
 	math/gmresm.f90
 	math/gregory.f90
@@ -74,6 +75,7 @@ set (MODS
 	fornberg
 	filon
 	gausslegendre
+	gauss_legendre_rule
 	gauss_lobatto
 	gmresm
 	gregory
