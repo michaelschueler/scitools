@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.12)
 project("SCITOOLS" LANGUAGES C Fortran)
 
 
@@ -30,6 +30,8 @@ if(mpi)
 endif(mpi)
 
 # ~~ Add HDF5 ~~
+# Set HDF5_ROOT to the HDF5 installation prefix if it is in a non-standard location,
+# e.g.: -DHDF5_ROOT=/opt/homebrew/opt/hdf5
 if (hdf5)
   message(STATUS "Building with HDF5")
   find_package(HDF5 REQUIRED COMPONENTS Fortran)
@@ -39,12 +41,14 @@ if (hdf5)
 endif (hdf5)
 
 # ~~ Add BLAS/LAPACK ~~
-if(lapackblas_libraries)
-   list(APPEND COMMON_LIBS ${lapackblas_libraries})
-   message(STATUS LAPACK/BLAS: ${lapackblas_libraries})
-else(lapackblas_libraries)
-   message("Warning: LAPACK/BLAS not specified!")
-endif(lapackblas_libraries)
+# Controlled via BLA_VENDOR, e.g.: -DBLA_VENDOR=OpenBLAS
+# Common values: OpenBLAS, Intel10_64lp, Intel10_64lp_seq, Accelerate, Generic, FLAME, etc.
+# See CMake's FindBLAS/FindLAPACK documentation for the full list.
+find_package(BLAS REQUIRED)
+find_package(LAPACK REQUIRED)
+list(APPEND COMMON_LIBS ${BLAS_LIBRARIES} ${LAPACK_LIBRARIES})
+message(STATUS "BLAS:   ${BLAS_LIBRARIES}")
+message(STATUS "LAPACK: ${LAPACK_LIBRARIES}")
 
 # ~~ Add modern quadrature ~~
 if (modernquad)

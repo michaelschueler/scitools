@@ -28,7 +28,7 @@ higher-level simulation codes.
 
 ### Requirements
 
-* [CMake](https://cmake.org) >= 3.10
+* [CMake](https://cmake.org) >= 3.12
 * A Fortran compiler (Fortran 2008) and a C compiler
 * A BLAS/LAPACK implementation (e.g. OpenBLAS, Intel MKL, Apple Accelerate)
 * Optional: [HDF5](https://www.hdfgroup.org/solutions/hdf5/) with the Fortran interface
@@ -56,7 +56,7 @@ FC=gfortran \
 cmake \
     -DCMAKE_INSTALL_PREFIX=$HOME/opt \
     -DCMAKE_BUILD_TYPE=Release \
-    -Dlapackblas_libraries="-lopenblas" \
+    -DBLA_VENDOR=OpenBLAS \
     -DCMAKE_Fortran_FLAGS="-cpp -O3 -fPIC" \
     ..
 ```
@@ -70,8 +70,8 @@ non-standard locations, add them to `CMAKE_INCLUDE_PATH` and
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `-Dlapackblas_libraries="..."` | unset | Link flags for BLAS/LAPACK, e.g. `-lopenblas`, `-mkl`, `-framework Accelerate`. Required unless your compiler wrapper links BLAS/LAPACK automatically. |
-| `-Dhdf5=ON` | `OFF` | Build `scitools_hdf5_utils`. HDF5 is located with CMake's `find_package(HDF5 COMPONENTS Fortran)`. |
+| `-DBLA_VENDOR=<vendor>` | unset | Selects the BLAS/LAPACK implementation via CMake's `FindBLAS`/`FindLAPACK`. Common values: `OpenBLAS`, `Intel10_64lp`, `Intel10_64lp_seq`, `Accelerate`, `Generic`, `FLAME`. See [CMake docs](https://cmake.org/cmake/help/latest/module/FindBLAS.html) for the full list. |
+| `-Dhdf5=ON` | `OFF` | Build `scitools_hdf5_utils`. HDF5 is located with `find_package(HDF5 COMPONENTS Fortran)`. Set `-DHDF5_ROOT=<prefix>` if HDF5 is in a non-standard location. |
 | `-Dmpi=ON` | `OFF` | Build `scitools_array1d_dist` and enable MPI code paths. MPI is located with `find_package(MPI COMPONENTS Fortran)`. |
 | `-Dmodernquad=ON` | `OFF` | Use the modern quadrature backend in `scitools_quadrature`. |
 | `-Denable_static=ON` | `OFF` | Build a static library instead of a shared one. |
@@ -114,14 +114,14 @@ include(FetchContent)
 FetchContent_Declare(scitools
     GIT_REPOSITORY https://github.com/michaelschueler/scitools.git
     GIT_TAG        <release tag>)
-set(lapackblas_libraries "-lopenblas" CACHE STRING "" FORCE)  # plus hdf5/mpi as needed
+set(BLA_VENDOR "OpenBLAS" CACHE STRING "")  # plus hdf5/mpi as needed
 FetchContent_MakeAvailable(scitools)
 target_link_libraries(myprog PRIVATE scitools)
 target_include_directories(myprog PRIVATE ${scitools_BINARY_DIR}/include)
 ```
 
-The SciTools build options (`lapackblas_libraries`, `hdf5`, `mpi`,
-`enable_static`) are ordinary cache variables and can be set before
+The SciTools build options (`BLA_VENDOR`, `hdf5`, `mpi`, `enable_static`)
+are ordinary cache variables and can be set before
 `FetchContent_MakeAvailable`.
 
 ## Documentation

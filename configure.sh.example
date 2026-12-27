@@ -1,0 +1,12 @@
+# Example configuration script for SciTools.
+# Copy to configure.sh, adapt to your system and run from the build directory:
+#   mkdir build && cd build && sh ../configure.sh
+FC=gfortran \
+cmake \
+	-DCMAKE_INSTALL_PREFIX=$HOME/opt \
+	-DCMAKE_BUILD_TYPE=Release \
+	-DBLA_VENDOR=OpenBLAS \
+	-Dhdf5=OFF \
+	-Dmpi=OFF \
+	-DCMAKE_Fortran_FLAGS="-cpp -O3 -fPIC" \
+	..
